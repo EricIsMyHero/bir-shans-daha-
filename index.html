@@ -4,62 +4,398 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="UTF-8">
   <title>Barışaq?</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose: #e8506a;
+      --rose-glow: rgba(232, 80, 106, 0.4);
+      --rose-soft: rgba(232, 80, 106, 0.12);
+      --cream: #fdf6f0;
+      --dark: #0d0a0b;
+      --muted: rgba(255,255,255,0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--dark);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-bottom: 70px;
+    }
+
+    /* Arxa fon efekti */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(232,80,106,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(180,60,90,0.10) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Floating particles */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: float linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(110vh) scale(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .main-card {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px 20px 10px;
+      max-width: 520px;
+      width: 100%;
+      animation: cardIn 1s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dekorativ xətt */
+    .ornament {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rose), transparent);
+      margin: 0 auto 28px;
+      opacity: 0;
+      animation: fadeIn 0.8s 0.3s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    #basliq {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(22px, 5vw, 34px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--cream);
+      letter-spacing: 0.01em;
+      min-height: 90px;
+      margin-bottom: 10px;
+    }
+
+    /* Yanıb-sönən imleç */
+    #cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--rose);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.85s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: fadeIn 0.8s 0.5s forwards;
+    }
+
+    /* Düymələr */
+    .buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeIn 0.8s 0.7s forwards;
+    }
+
+    button {
+      padding: 14px 34px;
+      font-size: 15px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .yes-btn {
+      background: var(--rose);
+      color: #fff;
+      box-shadow: 0 0 28px var(--rose-glow), 0 4px 16px rgba(0,0,0,0.3);
+      transform: scale(1.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Parlayan ring efekti */
+    .yes-btn::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50px;
+      border: 1.5px solid var(--rose);
+      opacity: 0;
+      animation: ringPulse 2s 1.5s ease-out infinite;
+    }
+
+    @keyframes ringPulse {
+      0%   { transform: scale(1);    opacity: 0.7; }
+      100% { transform: scale(1.18); opacity: 0; }
+    }
+
+    .yes-btn:hover {
+      transform: scale(1.13);
+      box-shadow: 0 0 40px var(--rose-glow), 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    .yes-btn:active {
+      transform: scale(1.0);
+    }
+
+    .no-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: none;
+      position: fixed; /* Qaçmaq üçün fixed lazımdır */
+    }
+
+    .no-btn:hover {
+      color: rgba(255,255,255,0.5);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    /* Video bölməsi */
+    #video {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 10px 20px;
+    }
+
+    #video.show {
+      display: block;
+    }
+
+    .video-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    video {
+      max-width: min(100%, 640px);
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 0 50px rgba(232,80,106,0.25), 0 20px 60px rgba(0,0,0,0.6);
+      display: block;
+      margin: 0 auto;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 14px 10px;
+      background: rgba(13,10,11,0.92);
+      backdrop-filter: blur(10px);
+      color: rgba(255,255,255,0.25);
+      text-align: center;
+      font-size: 12px;
+      z-index: 100;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      letter-spacing: 0.03em;
+    }
+
+    footer a {
+      color: rgba(232,80,106,0.7);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer a:hover {
+      color: var(--rose);
+    }
+
+    @media screen and (min-width: 768px) {
+      #basliq {
+        min-height: 80px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1 id="basliq">Səni incitdiyimi bilirəm. Barışa bilərik, gözəl qız?</h1>
 
-  <div class="buttons">
-    <button class="yes-btn" onclick="playVideo()">Təbii ki</button>
-    <button class="no-btn" onclick="moveButton(this)">Olmaz</button>
+  <!-- Floating particles -->
+  <div class="particle" style="left:15%;width:4px;height:4px;background:#e8506a;animation-duration:8s;animation-delay:0s;"></div>
+  <div class="particle" style="left:35%;width:3px;height:3px;background:#f48fb1;animation-duration:11s;animation-delay:2s;"></div>
+  <div class="particle" style="left:60%;width:5px;height:5px;background:#e8506a;animation-duration:9s;animation-delay:4s;"></div>
+  <div class="particle" style="left:80%;width:3px;height:3px;background:#fff;animation-duration:13s;animation-delay:1s;"></div>
+  <div class="particle" style="left:50%;width:2px;height:2px;background:#f48fb1;animation-duration:7s;animation-delay:3s;"></div>
+
+  <div class="main-card" id="mainCard">
+    <div class="ornament"></div>
+    <h1 id="basliq"><span id="cursor"></span></h1>
+    <p class="subtitle" id="sub">— Bir qərar ver —</p>
+    <div class="buttons" id="btnGroup">
+      <button class="yes-btn" onclick="playVideo()">Təbii ki 💖</button>
+      <button class="no-btn"
+        id="noBtn"
+        onmouseover="moveButton(this)"
+        onclick="moveButton(this)">Olmaz</button>
+    </div>
   </div>
 
   <div id="video">
-  <video controls autoplay loop playsinline preload="none">
-    <source src="video.mp4" type="video/mp4">
-    Videonu brauzeriniz dəstəkləmir.
-  </video>
-</div>
-
-  <script>
-  function moveButton(btn) {
-    const bodyWidth = window.innerWidth;
-    const bodyHeight = window.innerHeight;
-    const btnWidth = btn.offsetWidth;
-    const btnHeight = btn.offsetHeight;
-
-    // Təsadüfi yeni mövqe
-    const newLeft = Math.random() * (bodyWidth - btnWidth);
-    const newTop = Math.random() * (bodyHeight - btnHeight);
-
-    btn.style.position = "absolute";
-    btn.style.left = newLeft + "px";
-    btn.style.top = newTop + "px";
-    
-    // Yalnız Ölçü Dəyişikliyi: Düymənin ölçüsünü azaldın
-    btn.style.transform = `scale(0.98)`;
-    
-    // 300ms sonra ölçünü bərpa edin (optik effekt üçün)
-    setTimeout(() => {
-        btn.style.transform = `scale(1)`;
-    }, 300); 
-  }
-
-  function playVideo() {
-    // Başlığı silin
-    document.getElementById("basliq").style.display = "none"; 
-    
-    // Video göstərin və düymələri gizlədin
-    document.getElementById("video").style.display = "block";
-    document.querySelector(".no-btn").style.display = "none";
-    document.querySelector(".yes-btn").style.display = "none";
-  }
-</script>
+    <p class="video-label">Teşəkkür edirəm... 🌹</p>
+    <video id="myVideo" controls playsinline preload="none">
+      <source src="video.mp4" type="video/mp4">
+      Videonu brauzeriniz dəstəkləmir.
+    </video>
+  </div>
 
   <footer>
-    <p>&copy; 2025 - 2026 Ali Production 💖 |
-    <a href="https://ericismyhero.github.io/my-portfolio/">Əlaqə</a> |
-    <a href="mailto:ericismyhero2467@gmail.com">Təklif və İradlarınız üçün</a> </p>
+    <p>&copy; 2025–2026 Ali Production 💖 &nbsp;|&nbsp;
+      <a href="https://ericismyhero.github.io/my-portfolio/">Əlaqə</a> &nbsp;|&nbsp;
+      <a href="mailto:ericismyhero2467@gmail.com">Təklif və İradlar</a>
+    </p>
   </footer>
+
+  <script>
+    // ── Typing effekti ──
+    const text = "Səni incitdiyimi bilirəm.\nBu dəfə düz edərəm.";
+    const basliq = document.getElementById("basliq");
+    const cursor  = document.getElementById("cursor");
+    let i = 0;
+
+    function typeEffect() {
+      if (i < text.length) {
+        const ch = text.charAt(i);
+        if (ch === '\n') {
+          cursor.before(document.createElement('br'));
+        } else {
+          cursor.insertAdjacentText('beforebegin', ch);
+        }
+        i++;
+        setTimeout(typeEffect, i < 20 ? 60 : 38);
+      } else {
+        // İmleci gizlə, subtitle göster
+        setTimeout(() => {
+          cursor.style.display = 'none';
+        }, 1200);
+      }
+    }
+
+    // Səhifə yükləndikdə başla
+    setTimeout(typeEffect, 700);
+
+    // ── Qaçan düymə — smart, predict olunmaz ──
+    function moveButton(btn) {
+      const padding = 24;
+      const w = btn.offsetWidth;
+      const h = btn.offsetHeight;
+
+      // Ekranı 4 zona böl, hər dəfə FƏRQLI zonaya get
+      const zone = parseInt(btn.getAttribute('data-zone') || '0');
+      const nextZone = (zone + 1 + Math.floor(Math.random() * 3)) % 4;
+      btn.setAttribute('data-zone', nextZone);
+
+      const half_w = window.innerWidth / 2;
+      const half_h = window.innerHeight / 2;
+
+      let minX, maxX, minY, maxY;
+      switch(nextZone) {
+        case 0: minX=padding;      maxX=half_w-w;      minY=padding;      maxY=half_h-h;      break;
+        case 1: minX=half_w;       maxX=window.innerWidth-w-padding;  minY=padding; maxY=half_h-h; break;
+        case 2: minX=padding;      maxX=half_w-w;      minY=half_h;       maxY=window.innerHeight-h-padding-70; break;
+        case 3: minX=half_w;       maxX=window.innerWidth-w-padding;  minY=half_h; maxY=window.innerHeight-h-padding-70; break;
+      }
+
+      // Zona içindəki mövqeyə də random offset
+      const newLeft = minX + Math.random() * (maxX - minX);
+      const newTop  = minY + Math.random() * (maxY - minY);
+
+      btn.style.position = 'fixed';
+      btn.style.left = newLeft + 'px';
+      btn.style.top  = newTop  + 'px';
+      btn.style.transition = 'left 0.2s ease, top 0.2s ease, transform 0.2s ease, font-size 0.3s ease';
+
+      // Getdikcə kiçil
+      let scale = parseFloat(btn.getAttribute('data-scale') || '1');
+      scale = Math.max(0.45, scale - 0.07);
+      btn.setAttribute('data-scale', scale);
+      btn.style.transform = `scale(${scale})`;
+
+      // Opacity da azalsın
+      let op = parseFloat(btn.getAttribute('data-op') || '1');
+      op = Math.max(0.3, op - 0.08);
+      btn.setAttribute('data-op', op);
+      btn.style.opacity = op;
+    }
+
+    // ── Video fade-in ──
+    function playVideo() {
+      const card  = document.getElementById('mainCard');
+      const vidEl = document.getElementById('video');
+      const myVid = document.getElementById('myVideo');
+
+      card.style.transition = 'opacity 0.4s ease';
+      card.style.opacity = '0';
+
+      setTimeout(() => {
+        card.style.display = 'none';
+        document.querySelector('.no-btn').style.display = 'none';
+
+        vidEl.classList.add('show');
+        setTimeout(() => {
+          vidEl.style.opacity = '1';
+          myVid.play().catch(() => {}); // autoplay bloku olsa da xəta verməsin
+        }, 50);
+      }, 400);
+    }
+  </script>
 </body>
 </html>
